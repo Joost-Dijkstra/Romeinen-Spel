@@ -1,0 +1,69 @@
+﻿<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Speel als een Romein</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>Speel als een Romein</h1>
+      <p class="subtitle">Jager vs Prooi - lokaal 2 spelers</p>
+    </header>
+
+    <section class="panel settings">
+      <label>
+        Speelmodus
+        <select id="gameModeSelect">
+          <option value="human">2 spelers (lokaal)</option>
+          <option value="bot">Tegen bot</option>
+        </select>
+      </label>
+      <label id="botLevelWrap">
+        Botniveau
+        <select id="botLevelSelect">
+          <option value="easy">Makkelijk</option>
+          <option value="medium" selected>Normaal</option>
+          <option value="hard">Moeilijk</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="panel status" aria-live="polite">
+      <div><strong>Beurt:</strong> <span id="turnLabel">-</span></div>
+      <div><strong>Zetten jager (deze ronde):</strong> <span id="hunterMoves">0</span></div>
+      <div><strong>Ronde:</strong> <span id="roundLabel">1</span></div>
+      <div><strong>Ronde 1 (jager):</strong> <span id="scoreRound1">-</span></div>
+      <div><strong>Ronde 2 (jager):</strong> <span id="scoreRound2">-</span></div>
+      <div><strong>Uitslag:</strong> <span id="winnerLabel">Nog geen winnaar</span></div>
+    </section>
+
+    <section class="board-wrap panel">
+      <svg id="board" viewBox="0 0 720 1000" role="img" aria-label="Romeinen spelbord"></svg>
+      <p id="message" class="message">Kies een pion van de speler die aan de beurt is.</p>
+    </section>
+
+    <section class="controls">
+      <button id="resetRoundBtn" type="button">Ronde opnieuw</button>
+      <button id="swapRolesBtn" type="button">Rollen omdraaien (volgende ronde)</button>
+      <button id="rotateBoardBtn" type="button">Draai speelbord</button>
+      <button id="newMatchBtn" type="button">Nieuwe wedstrijd</button>
+    </section>
+
+    <details class="panel rules" open>
+      <summary>Spelregels tonen/verbergen</summary>
+      <ul>
+        <li>Jager (4 pionnen) begint.</li>
+        <li>Zet 1 stap over een lijn naar een vrij kruispunt.</li>
+        <li>Geen sprongen, geen gedeelde plekken.</li>
+        <li>Ronde klaar als beide prooipionnen ingesloten zijn.</li>
+        <li>Draai rollen om; minste jager-zetten wint.</li>
+      </ul>
+    </details>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
